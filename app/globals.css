@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Backgrounds */
+  --background: #fdf5e8;
+  --foreground: #4f3d2a;
+
+  /* Surface */
+  --card: #ffffff;
+  --card-foreground: #4f3d2a;
+  --popover: #ffffff;
+  --popover-foreground: #4f3d2a;
+
+  /* Brand */
+  --primary: #ddab4c;
+  --primary-foreground: #ffffff;
+
+  --secondary: #7c9a8f;
+  --secondary-foreground: #ffffff;
+
+  --accent: #da845c;
+  --accent-foreground: #ffffff;
+
+  /* Text */
+  --muted: #f3e7ca;
+  --muted-foreground: #8b7a67;
+
+  /* Borders */
+  --border: #efe2c8;
+  --input: #efe2c8;
+  --ring: #ddab4c;
+
+  /* Status / Semantic mappings for Shadcn */
+  --success: #8aa87b;
+  --warning: #ddab4c;
+  --error: #da845c;
+  --info: #7c9a8f;
+  --destructive: #da845c;
+  --destructive-foreground: #ffffff;
+
+  /* Brand Colors */
+  --olive: #a6a05c;
+  --light-sage: #bec6b5;
+  --soft-sand: #dbac83;
+  --warm-cream: #f3e7ca;
+  --dark-brown: #806546;
+
+  /* Typography */
+  --font-sans: var(--font-quicksand);
+
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Shadow */
+  --shadow-card: 0 8px 30px rgba(124, 154, 143, 0.15);
+}
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-olive: var(--olive);
+  --color-light-sage: var(--light-sage);
+  --color-soft-sand: var(--soft-sand);
+  --color-warm-cream: var(--warm-cream);
+  --color-dark-brown: var(--dark-brown);
+
+  /* Fonts */
+  --font-sans: var(--font-sans);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Shadow */
+  --shadow-card: var(--shadow-card);
+  --shadow-glow: 0 8px 20px -4px rgba(221, 171, 76, 0.5);
+  --shadow-glow-hover: 0 12px 24px -6px rgba(221, 171, 76, 0.65);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
