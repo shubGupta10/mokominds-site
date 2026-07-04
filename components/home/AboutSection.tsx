@@ -14,8 +14,7 @@ export function AboutSection() {
           <SectionImage 
             src="/images/home/image1.jpg"
             alt="Students engaging in experiential learning in a classroom"
-            aspectRatio=""
-            className="h-auto lg:h-full"
+            className="aspect-[4/3] lg:aspect-auto h-auto lg:h-full"
           />
         </div>
 

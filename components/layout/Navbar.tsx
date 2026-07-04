@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import { Container } from "./Container";
 import { Button } from "@/components/ui/Button";
 import {
@@ -88,74 +88,20 @@ export function Navbar() {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out",
         !isVisible && "-translate-y-full",
         isScrolled
-          ? "bg-background backdrop-blur-md border-b border-border py-4 shadow-sm"
-          : "bg-transparent py-6 translate-y-0"
+          ? "bg-background backdrop-blur-md border-b border-border py-3 md:py-4 shadow-sm"
+          : "bg-transparent py-4 md:py-6 translate-y-0"
       )}
     >
       <Container>
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link 
-            href="/" 
-            className="group flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
-            aria-label="Moko Minds Home"
-          >
-            <Image 
-              src="/mokomind-logo.png" 
-              alt="Moko Minds Logo" 
-              width={160} 
-              height={40} 
-              className="h-10 w-auto object-contain transition-all group-hover:opacity-80 scale-[2.8] origin-left" 
-              priority
-            />
-          </Link>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
-            {NAV_LINKS.map((link) => {
-              const isActive = 
-                link.href.startsWith("/#") 
-                  ? activeHash === link.href.replace("/", "") || (pathname === "/" && link.href === "/#about" && typeof window !== 'undefined' && window.scrollY < 100) // Fallback for top
-                  : pathname === link.href;
-
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    "relative py-2 text-base font-medium transition-colors duration-300",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm",
-                    isActive 
-                      ? "text-primary" 
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {link.name}
-                  {isActive && (
-                    <span className="absolute left-0 -bottom-1 h-[2px] w-full bg-primary rounded-full" />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:block">
-            <Link href="/contact" tabIndex={-1}>
-              <Button className="h-12 px-8 font-bold text-base">
-                Partner With Us
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile Nav */}
-          <div className="md:hidden flex items-center">
+          
+          {/* Mobile Nav (Left) */}
+          <div className="flex-1 md:hidden flex items-center justify-start">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
-              <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" className="hover:bg-foreground/5" />}>
-                <Menu className="w-6 h-6 text-foreground" />
+              <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" className="h-10 w-10 -ml-3 hover:bg-foreground/5" />}>
+                <Menu className="size-6 text-foreground" />
               </SheetTrigger>
-              <SheetContent side="right" className="w-full sm:max-w-sm border-l-0 sm:border-l p-8">
+              <SheetContent side="left" className="w-full sm:max-w-sm border-r p-8">
                 <SheetHeader className="mb-12">
                   <SheetTitle className="text-left text-2xl font-extrabold tracking-tight">
                     <Image 
@@ -201,6 +147,69 @@ export function Navbar() {
                 </div>
               </SheetContent>
             </Sheet>
+          </div>
+
+          {/* Logo (Center on mobile, Left on desktop) */}
+          <div className="flex-none md:flex-1 flex justify-center md:justify-start">
+            <Link 
+              href="/" 
+              className="group flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
+              aria-label="Moko Minds Home"
+            >
+              <Image 
+                src="/mokomind-logo.png" 
+                alt="Moko Minds Logo" 
+                width={160} 
+                height={40} 
+                className="h-10 w-auto object-contain transition-all group-hover:opacity-80 scale-[3] origin-center md:origin-left" 
+                priority
+              />
+            </Link>
+          </div>
+
+          {/* Desktop Nav (Center) */}
+          <nav className="hidden md:flex flex-[2] items-center justify-center gap-8" aria-label="Main Navigation">
+            {NAV_LINKS.map((link) => {
+              const isActive = 
+                link.href.startsWith("/#") 
+                  ? activeHash === link.href.replace("/", "") || (pathname === "/" && link.href === "/#about" && typeof window !== 'undefined' && window.scrollY < 100) // Fallback for top
+                  : pathname === link.href;
+
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={cn(
+                    "relative py-2 text-base font-medium transition-colors duration-300",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm",
+                    isActive 
+                      ? "text-primary" 
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {link.name}
+                  {isActive && (
+                    <span className="absolute left-0 -bottom-1 h-[2px] w-full bg-primary rounded-full" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right side (Phone icon mobile, CTA desktop) */}
+          <div className="flex-1 flex items-center justify-end">
+            <Link href="/contact" className="md:hidden -mr-3 text-foreground hover:bg-foreground/5 rounded-md transition-colors flex items-center justify-center h-10 w-10" aria-label="Contact">
+              <Phone className="size-6" />
+            </Link>
+
+            <div className="hidden md:block">
+              <Link href="/contact" tabIndex={-1}>
+                <Button className="h-12 px-8 font-bold text-base">
+                  Partner With Us
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </Container>

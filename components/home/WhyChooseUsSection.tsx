@@ -66,8 +66,7 @@ export function WhyChooseUsSection() {
             <SectionImage 
               src="/images/home/image8.JPG" 
               alt="Teacher interacting with diverse group of students"
-              aspectRatio=""
-              className="h-auto lg:h-full"
+              className="aspect-[4/3] lg:aspect-auto h-auto lg:h-full"
             />
           </div>
 
