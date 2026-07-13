@@ -4,7 +4,7 @@ export function Team() {
   return (
     <Section className="bg-white" id="team">
       <div className="w-full">
-        
+
         {/* Header */}
         <div className="mb-16 lg:mb-24 text-center">
           <div className="mb-4">
@@ -19,18 +19,18 @@ export function Team() {
 
         {/* Professional Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-x-12 gap-y-16">
-          
+
           {/* Founder */}
-          <div className="md:col-span-5 md:col-start-2 flex flex-col">
-            <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-muted mb-6">
-              <img 
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1600&auto=format&fit=crop" 
-                alt="Monia Jain - Founder"
-                className="w-full h-full object-cover"
+          <div className="md:col-span-4 md:col-start-3 flex flex-col">
+            <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-muted mb-6">
+              <img
+                src="/images/founder/founderImages1.jpg"
+                alt="Monica Jain - Founder"
+                className="w-full h-full object-cover object-top"
               />
             </div>
             <div>
-              <h4 className="text-2xl font-bold tracking-tight text-foreground mb-1">Monia Jain</h4>
+              <h4 className="text-2xl font-bold tracking-tight text-foreground mb-1">Monica Jain</h4>
               <p className="text-base font-medium text-muted-foreground mb-4">Founder</p>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Dedicated to creating meaningful learning experiences that nurture curiosity, creativity, and confidence in children.
@@ -39,12 +39,12 @@ export function Team() {
           </div>
 
           {/* Co-Founder */}
-          <div className="md:col-span-5 flex flex-col">
-            <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-muted mb-6">
-              <img 
-                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1600&auto=format&fit=crop" 
+          <div className="md:col-span-4 flex flex-col">
+            <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-muted mb-6">
+              <img
+                src="/images/founder/founderImages2.jpg"
                 alt="Komal Jain - Co-Founder"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
             <div>

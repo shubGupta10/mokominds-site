@@ -14,7 +14,7 @@ const MOCK_TESTIMONIALS = [
   {
     id: "2",
     quote: "The experiential approach integrated flawlessly into our curriculum. It was exactly the catalyst for creative problem solving we needed.",
-    author: "David Chen",
+    author: "Sanjay Gupta",
     designation: "Head of Curriculum",
     school: "Oakridge International",
     rating: 5,
@@ -22,7 +22,7 @@ const MOCK_TESTIMONIALS = [
   {
     id: "3",
     quote: "A true partnership. They listened to our school's unique needs and delivered a child-centered program that empowered our teachers to succeed.",
-    author: "Marcus Thorne",
+    author: "Vikram Reddy",
     designation: "Headmaster",
     school: "Wellington Heights",
     rating: 5,

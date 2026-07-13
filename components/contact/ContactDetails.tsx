@@ -13,18 +13,18 @@ export function ContactDetails() {
         </h2>
         
         <div className="flex flex-col gap-6">
-          <a href="mailto:hello@mokominds.com" className="flex items-center gap-4 text-muted-foreground hover:text-foreground transition-colors group">
+          <a href="mailto:info@mokominds.com" className="flex items-center gap-4 text-muted-foreground hover:text-foreground transition-colors group">
             <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary group-hover:text-primary transition-colors">
               <Mail className="w-5 h-5" />
             </div>
-            <span className="text-lg font-medium">hello@mokominds.com</span>
+            <span className="text-lg font-medium">info@mokominds.com</span>
           </a>
           
-          <a href="tel:+919876543210" className="flex items-center gap-4 text-muted-foreground hover:text-foreground transition-colors group">
+          <a href="tel:+919035698283" className="flex items-center gap-4 text-muted-foreground hover:text-foreground transition-colors group">
             <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary group-hover:text-primary transition-colors">
               <Phone className="w-5 h-5" />
             </div>
-            <span className="text-lg font-medium">+91 98765 43210</span>
+            <span className="text-lg font-medium">+91 90356 98283, +91 86606 14415</span>
           </a>
 
           <a href="https://mokominds.com" className="flex items-center gap-4 text-muted-foreground hover:text-foreground transition-colors group">

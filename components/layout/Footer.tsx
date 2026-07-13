@@ -74,22 +74,21 @@ export function Footer() {
             <h3 className="text-sm font-bold tracking-wider text-foreground uppercase mb-6">Contact Us</h3>
             <ul className="flex flex-col space-y-4 mb-8">
               <li>
-                <a href="mailto:hello@mokominds.com" className="flex items-center text-muted-foreground hover:text-primary transition-colors group">
+                <a href="mailto:info@mokominds.com" className="flex items-center text-muted-foreground hover:text-primary transition-colors group">
                   <Mail className="w-4 h-4 mr-3 shrink-0 group-hover:text-primary" />
-                  <span className="text-base">hello@mokominds.com</span>
+                  <span className="text-base">info@mokominds.com</span>
                 </a>
               </li>
               <li>
-                <a href="tel:+1234567890" className="flex items-center text-muted-foreground hover:text-primary transition-colors group">
+                <a href="tel:+919035698283" className="flex items-center text-muted-foreground hover:text-primary transition-colors group">
                   <Phone className="w-4 h-4 mr-3 shrink-0 group-hover:text-primary" />
-                  <span className="text-base">+1 (234) 567-890</span>
+                  <span className="text-base">+91 90356 98283, +91 86606 14415</span>
                 </a>
               </li>
               <li className="flex items-start text-muted-foreground">
                 <MapPin className="w-4 h-4 mr-3 mt-1 shrink-0" />
                 <span className="text-base leading-relaxed">
-                  123 Learning Lane<br />
-                  Creative District, 45678
+                  Bengaluru, India
                 </span>
               </li>
             </ul>
