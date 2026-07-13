@@ -24,13 +24,13 @@ export function Team() {
           <div className="md:col-span-4 md:col-start-3 flex flex-col">
             <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-muted mb-6">
               <img
-                src="/images/founder/founderImages1.jpg"
-                alt="Monica Jain - Founder"
+                src="/images/founder/founderImages1.jpeg"
+                alt="Monia Jain - Founder"
                 className="w-full h-full object-cover object-top"
               />
             </div>
             <div>
-              <h4 className="text-2xl font-bold tracking-tight text-foreground mb-1">Monica Jain</h4>
+              <h4 className="text-2xl font-bold tracking-tight text-foreground mb-1">Monia Jain</h4>
               <p className="text-base font-medium text-muted-foreground mb-4">Founder</p>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Dedicated to creating meaningful learning experiences that nurture curiosity, creativity, and confidence in children.
@@ -42,7 +42,7 @@ export function Team() {
           <div className="md:col-span-4 flex flex-col">
             <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-muted mb-6">
               <img
-                src="/images/founder/founderImages2.jpg"
+                src="/images/founder/founderImages2.jpeg"
                 alt="Komal Jain - Co-Founder"
                 className="w-full h-full object-cover object-top"
               />
