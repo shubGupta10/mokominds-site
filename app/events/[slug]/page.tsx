@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Calendar, ChevronRight, Clock, MapPin, Navigation, Star, Users } from "lucide-react";
-import { Container } from "@/components/layout/Container";
+import { Section } from "@/components/layout/Section";
 import { EventCarousel } from "@/components/events/EventCarousel";
 import { EventLogos } from "@/components/events/EventLogos";
 import { RegistrationNotice, StatusBadge } from "@/components/events/RegistrationNotice";
@@ -84,10 +84,9 @@ export default async function EventPage({ params }: Props) {
   };
 
   return (
-    <div className="flex flex-col bg-background pb-16 pt-24 md:pt-32">
+    <Section className="bg-background pt-32 pb-20 lg:pt-40 lg:pb-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Container className="max-w-[1180px]">
-        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-sm font-semibold text-muted-foreground">
+      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-sm font-semibold text-muted-foreground">
           <Link href="/events" className="hover:text-foreground">
             Events
           </Link>
@@ -103,7 +102,7 @@ export default async function EventPage({ params }: Props) {
           <div aria-hidden className="candy-stripe absolute inset-x-0 top-0 h-3" />
           <div className="relative">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-block rounded-full bg-xmas-red px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.12em] text-background md:text-xs">
+              <span className="inline-block rounded-full bg-xmas-red px-3 py-1.5 text-sm font-bold uppercase tracking-wider text-background">
                 Holiday camp · {event.venue.city}
                 <span className="hidden md:inline"> · {event.sessionsLabel}</span>
               </span>
@@ -143,7 +142,7 @@ export default async function EventPage({ params }: Props) {
           </div>
 
           <aside className="relative self-start rounded-3xl bg-[#FFFBF4] p-5 text-foreground shadow-[0_24px_50px_-24px_rgba(0,0,0,.5)] md:p-6">
-            <p className="text-xs font-bold uppercase tracking-[.08em] text-xmas-red">Camp fee</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-xmas-red">Camp fee</p>
             <p className="mb-1 mt-1.5 text-[38px] font-bold leading-none text-xmas-red md:text-[46px]">
               {formatPrice(event.price.amount)}{" "}
               <span className="text-base font-semibold text-foreground">{event.price.unit}</span>
@@ -173,7 +172,7 @@ export default async function EventPage({ params }: Props) {
         {/* About */}
         <section className="mt-14 max-w-[780px]" aria-labelledby="about-camp">
           {event.subtitle && (
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-xmas-red">{event.subtitle}</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-xmas-red">{event.subtitle}</p>
           )}
           <h2 id="about-camp" className="mb-2 mt-1.5 text-[26px] font-bold text-pine-dark md:text-[34px]">
             About the camp
@@ -239,8 +238,7 @@ export default async function EventPage({ params }: Props) {
             </ol>
           </div>
         </section>
-      </Container>
       <StickyRegisterBar event={event} serverNow={now} />
-    </div>
+    </Section>
   );
 }

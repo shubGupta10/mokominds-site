@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Container } from "@/components/layout/Container";
+import { Section } from "@/components/layout/Section";
 import { currentTime, formatPrice, getEventPath, getPublishedEvents, isExpired } from "@/lib/event-utils";
 import type { SiteEvent } from "@/lib/events";
 import { siteConfig } from "@/lib/site";
@@ -25,7 +25,7 @@ function EventCard({ event, past }: { event: SiteEvent; past?: boolean }) {
         <Image src={event.ogImage} alt="" fill sizes="(max-width: 640px) 100vw, 360px" className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col justify-center gap-1.5 p-5 sm:p-7">
-        <p className="text-xs font-bold uppercase tracking-[.12em] text-xmas-red">
+        <p className="text-sm font-bold uppercase tracking-wider text-xmas-red">
           {past ? "Past event" : event.status === "cancelled" ? "Cancelled" : event.status === "sold-out" ? "Sold out" : "Upcoming"}
           {" · "}
           {event.dateLabel}
@@ -51,9 +51,8 @@ export default function EventsPage() {
   const past = events.filter((e) => isExpired(e, now)).reverse();
 
   return (
-    <div className="bg-background pb-20 pt-28 md:pt-36">
-      <Container className="max-w-[1180px]">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">Events</h1>
+    <Section className="bg-background pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">Events</h1>
         <p className="mb-10 mt-3 max-w-xl text-lg text-muted-foreground">
           Holiday camps, workshops and family days where children learn by doing.
         </p>
@@ -91,7 +90,6 @@ export default function EventsPage() {
             </div>
           </section>
         )}
-      </Container>
-    </div>
+    </Section>
   );
 }

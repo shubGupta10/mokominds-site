@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa6";
+import { FaInstagram, FaLinkedin } from "react-icons/fa6";
 import { Container } from "@/components/layout/Container";
 
 export function Footer() {
@@ -81,9 +81,9 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="tel:+919035698283" className="flex items-center text-muted-foreground hover:text-primary transition-colors group">
+                <a href="tel:+918660614415" className="flex items-center text-muted-foreground hover:text-primary transition-colors group">
                   <Phone className="w-4 h-4 mr-3 shrink-0 group-hover:text-primary" />
-                  <span className="text-base">+91 90356 98283, +91 86606 14415</span>
+                  <span className="text-base">+91 866 061 4415</span>
                 </a>
               </li>
               <li className="flex items-start text-muted-foreground">
@@ -96,14 +96,25 @@ export function Footer() {
 
             {/* Social Links */}
             <div className="flex items-center space-x-5">
-              <a href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
-                <FaLinkedin className="w-5 h-5" />
+              <a
+                href="https://in.linkedin.com/in/monia-jain-398042195"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="relative text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              >
+                <span className="absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-x-1/2 -translate-y-1/2 pointer-fine:hidden" aria-hidden="true" />
+                <FaLinkedin className="w-5 h-5" aria-hidden="true" />
               </a>
-              <a href="#" aria-label="Instagram" className="text-muted-foreground hover:text-primary transition-colors">
-                <FaInstagram className="w-5 h-5" />
-              </a>
-              <a href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors">
-                <FaFacebook className="w-5 h-5" />
+              <a
+                href="https://www.instagram.com/mokominds_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="relative text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+              >
+                <span className="absolute top-1/2 left-1/2 size-[max(100%,3rem)] -translate-x-1/2 -translate-y-1/2 pointer-fine:hidden" aria-hidden="true" />
+                <FaInstagram className="w-5 h-5" aria-hidden="true" />
               </a>
             </div>
           </div>

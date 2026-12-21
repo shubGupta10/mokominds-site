@@ -20,6 +20,7 @@
   --primary-foreground: #ffffff;
 
   --secondary: #7c9a8f;
+  --secondary-dark: #4f6f64;
   --secondary-foreground: #ffffff;
 
   --accent: #da845c;
@@ -38,6 +39,7 @@
   --success: #8aa87b;
   --warning: #ddab4c;
   --error: #da845c;
+  --error-text: #a6342b;
   --info: #7c9a8f;
   --destructive: #da845c;
   --destructive-foreground: #ffffff;
@@ -79,6 +81,7 @@
   --color-primary-foreground: var(--primary-foreground);
 
   --color-secondary: var(--secondary);
+  --color-secondary-dark: var(--secondary-dark);
   --color-secondary-foreground: var(--secondary-foreground);
 
   --color-accent: var(--accent);
@@ -94,6 +97,7 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
+  --color-error-text: var(--error-text);
   --color-info: var(--info);
 
   --color-destructive: var(--destructive);

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { SiteEvent } from "@/lib/events";
 import { formatPrice, getEventPath, getRegistrationState, isPromotable } from "@/lib/event-utils";
+import { Container } from "@/components/layout/Container";
 import { PineTree } from "./PineTree";
 import { WhatsAppCTA } from "./WhatsAppCTA";
 import { useNow } from "./useNow";
@@ -24,7 +25,8 @@ export function FeaturedEvent({ event, serverNow }: { event: SiteEvent; serverNo
   const price = formatPrice(event.price.amount);
 
   return (
-    <aside aria-label={`${event.name} announcement`} className="mx-auto w-full max-w-[1180px] px-3.5 sm:px-5">
+    <Container>
+      <aside aria-label={`${event.name} announcement`} className="w-full">
       <div className="relative flex flex-wrap items-center gap-3 overflow-hidden rounded-[22px] bg-pine py-3.5 pl-6 pr-3.5 text-background shadow-[0_14px_34px_-18px_rgba(36,82,60,.7)] sm:flex-nowrap sm:gap-5 sm:py-4 sm:pl-[30px] sm:pr-[18px]">
         <div aria-hidden className="snow-dots absolute inset-0 opacity-15" />
         <div aria-hidden className="candy-stripe absolute inset-y-0 left-0 w-2.5" />
@@ -75,6 +77,7 @@ export function FeaturedEvent({ event, serverNow }: { event: SiteEvent; serverNo
           </Link>
         </div>
       </div>
-    </aside>
+      </aside>
+    </Container>
   );
 }
