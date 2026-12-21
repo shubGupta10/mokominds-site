@@ -37,6 +37,7 @@ export function Footer() {
               {[
                 { name: 'About', href: '/#about' },
                 { name: 'Programs', href: '/programs' },
+                { name: 'Events', href: '/events' },
                 { name: 'Gallery', href: '/#gallery' },
                 { name: 'FAQ', href: '/#faq' },
                 { name: 'Contact', href: '/contact' }

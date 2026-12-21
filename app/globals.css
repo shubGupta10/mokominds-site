@@ -49,6 +49,12 @@
   --warm-cream: #f3e7ca;
   --dark-brown: #806546;
 
+  /* Seasonal event accents */
+  --pine: #24523c;
+  --pine-dark: #1a3e2d;
+  --pine-light: #2f6a4d;
+  --xmas-red: #b23a32;
+
   /* Typography */
   --font-sans: var(--font-quicksand);
 
@@ -98,6 +104,10 @@
   --color-soft-sand: var(--soft-sand);
   --color-warm-cream: var(--warm-cream);
   --color-dark-brown: var(--dark-brown);
+  --color-pine: var(--pine);
+  --color-pine-dark: var(--pine-dark);
+  --color-pine-light: var(--pine-light);
+  --color-xmas-red: var(--xmas-red);
 
   /* Fonts */
   --font-sans: var(--font-sans);
@@ -130,5 +140,22 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+}
+/* Seasonal event helpers */
+@layer components {
+  .candy-stripe {
+    background: repeating-linear-gradient(-45deg, var(--xmas-red) 0 12px, var(--background) 12px 24px);
+  }
+  .snow-dots {
+    background-image: radial-gradient(#fff 1.2px, transparent 1.6px), radial-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1.4px);
+    background-size: 46px 46px, 29px 29px;
+    background-position: 0 0, 13px 17px;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

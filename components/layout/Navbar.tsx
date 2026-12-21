@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { name: "About", href: "/about" },
   { name: "Programs", href: "/programs" },
+  { name: "Events", href: "/events" },
   { name: "Gallery", href: "/gallery" },
   { name: "FAQ", href: "/#faq" },
   { name: "Contact", href: "/contact" },
@@ -119,7 +120,7 @@ export function Navbar() {
                       const isActive = 
                         link.href.startsWith("/#") 
                           ? activeHash === link.href.replace("/", "") 
-                          : pathname === link.href;
+                          : pathname === link.href || pathname.startsWith(`${link.href}/`);
 
                       return (
                         <Link
@@ -173,7 +174,7 @@ export function Navbar() {
               const isActive = 
                 link.href.startsWith("/#") 
                   ? activeHash === link.href.replace("/", "") || (pathname === "/" && link.href === "/#about" && typeof window !== 'undefined' && window.scrollY < 100) // Fallback for top
-                  : pathname === link.href;
+                  : pathname === link.href || pathname.startsWith(`${link.href}/`);
 
               return (
                 <Link

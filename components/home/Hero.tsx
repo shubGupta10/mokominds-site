@@ -3,13 +3,34 @@ import { Container } from "@/components/layout/Container";
 import Link from "next/link";
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
-export function Hero() {
+/** `announcement` renders a featured-event banner under the fixed navbar, above the hero copy. */
+export function Hero({ announcement }: { announcement?: ReactNode } = {}) {
   return (
-    <section className="relative w-full lg:h-[100dvh] lg:max-h-screen flex flex-col bg-background overflow-hidden">
-      
+    <section
+      className={cn(
+        "relative w-full flex flex-col bg-background overflow-hidden",
+        // With an announcement the whole hero shifts down by the banner's height (120px on desktop),
+        // so its layout stays exactly as designed below the banner.
+        announcement ? "lg:h-[calc(100dvh+120px)] lg:max-h-[calc(100vh+120px)]" : "lg:h-[100dvh] lg:max-h-screen",
+      )}
+    >
+
+      {announcement && (
+        <div className="relative z-40 w-full pt-[88px] md:pt-28 lg:absolute lg:inset-x-0 lg:top-0">
+          {announcement}
+        </div>
+      )}
+
       {/* Top Hero Area (Takes up remaining space) */}
-      <div className="relative flex-1 w-full flex items-start lg:items-center justify-center pt-32 lg:pt-16 pb-16 lg:pb-0">
+      <div
+        className={cn(
+          "relative flex-1 w-full flex items-start lg:items-center justify-center pb-16 lg:pb-0",
+          announcement ? "pt-10 lg:pt-[184px]" : "pt-32 lg:pt-16",
+        )}
+      >
         
         {/* Constraint wrapper to stop infinite drifting on ultrawide screens */}
         <div className="absolute inset-0 w-full max-w-[1920px] mx-auto pointer-events-none z-20">
